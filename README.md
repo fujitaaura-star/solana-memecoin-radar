@@ -1,5 +1,8 @@
 # Solana Memecoin Radar — Signal, Not Just Numbers
 
+**Live demo:** https://fujitaaura-star.github.io/solana-memecoin-radar/  
+**Repo:** https://github.com/fujitaaura-star/solana-memecoin-radar
+
 **Triage new Solana memecoins in one screen.** The Radar reads CoinGecko onchain data and turns it into an explainable **Radar Score (0–100)** — every score shows its five components, so you see *why* a token looks healthy or dangerous instead of staring at raw numbers.
 
 Built for the **CoinGecko × Superteam Long Tail Hackathon** (Analytics, Data & Media track), 11–15 Dec 2026.
@@ -58,7 +61,7 @@ This is a new build (11–15 Dec 2026, see commit history). The scoring logic is
 
 ## Roadmap inside the sprint
 
-- **Day 1 (done):** repo, proxy + cache, sample-data mode, three feeds, Radar Score v1, token detail audit, live deploy.
+- **Day 1 (done):** repo, proxy + cache, sample-data mode, three feeds, Radar Score v1, token detail audit, public repo + deploy pipeline.
 - **Day 2:** OHLCV chart, holder table, watchlist + compare (≤3), daily share card.
 - **Day 3:** clean-clone test, screenshots, demo video ≤3 min.
 - **Day 4:** final polish, pre-submit verification, submit.
