@@ -34,15 +34,40 @@ Built for the **CoinGecko × Superteam Long Tail Hackathon** (Analytics, Data & 
 ```bash
 git clone https://github.com/fujitaaura-star/solana-memecoin-radar.git
 cd solana-memecoin-radar
-# Option A — evaluate instantly (sample data, no key):
+# Option A — evaluate instantly (sample data, no key, no downloads):
 python3 -m http.server 8000        # open http://localhost:8000
 
-# Option B — live CoinGecko data (Vercel serverless proxy):
+# Option B — live CoinGecko data locally (Node.js only, no hosting account):
 cp .env.example .env.local         # paste your COINGECKO_API_KEY
-npx vercel dev                     # or deploy: npx vercel --prod
+node dev-server.mjs                # open http://localhost:8000
+
+# Option C — deploy live (Vercel serverless proxy):
+npx vercel --prod                  # set COINGECKO_API_KEY in project env
 ```
 
+`dev-server.mjs` is a zero-dependency Node server that serves the static app and mounts the same three proxies used in production, so live mode works locally with nothing but Node.js. Option A needs no key at all: the app detects the missing proxy and runs on the labeled sample snapshot.
+
 The API key is read **only** by the serverless proxies (`api/radar.js`, `api/ohlcv.js`, `api/token.js`) from the `COINGECKO_API_KEY` environment variable. It is never shipped to the browser and never committed — `.env*` is gitignored, and this repo contains only `.env.example`.
+
+## Screenshots
+
+Live CoinGecko data, captured from the running app:
+
+**Radar feed + Radar Score** — every card shows its five score components with pass/watch/fail labels.
+
+![Radar feed with Radar Scores](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/feed-radar-score.png)
+
+**Token detail** — live OHLCV candlestick chart, holder concentration table, and the component audit.
+
+![Token detail with chart and holders](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/detail-chart-holders.png)
+
+**Side-by-side compare** — up to 3 tokens, healthier value highlighted per row.
+
+![Side-by-side compare](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/compare.png)
+
+**Daily share card** — one-click 1200×675 PNG with CoinGecko attribution.
+
+![Daily share card](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/daily-share-card-canvas.png)
 
 ## How CoinGecko API is used
 
@@ -80,7 +105,7 @@ This is a new build (11–15 Dec 2026, see commit history). The scoring logic is
 
 - **Day 1 (done):** repo, proxy + cache, sample-data mode, three feeds, Radar Score v1, token detail audit, public repo + deploy pipeline.
 - **Day 2 (done, features frozen):** OHLCV candlestick chart (15m/1h/1d), holder concentration table, watchlist + compare (≤3), daily share card PNG (download + copy-to-clipboard, @FujitaAura watermark), mobile polish (touch targets, safe-area compare tray), headless test suite (13 tests) + a jsdom end-to-end smoke run of sample mode. Live-mode verified against the real CoinGecko API (feeds, OHLCV, holder distribution) and on the Vercel deployment.
-- **Day 3:** clean-clone test, screenshots, demo video ≤3 min.
+- **Day 3 (done):** clean-clone test from this README (sample + live mode verified from a fresh clone; local live mode now runs via zero-dependency `node dev-server.mjs`), screenshots above, demo video ≤3 min recorded.
 - **Day 4:** final polish, pre-submit verification, submit.
 
 ## License
