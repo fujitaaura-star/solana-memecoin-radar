@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solana Memecoin Radar — Signal, Not Just Numbers</title>
+<meta name="description" content="Triage new Solana memecoins with an explainable 0–100 Radar Score powered by CoinGecko onchain data.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='none' stroke='%2314f195' stroke-width='8'/><circle cx='50' cy='50' r='8' fill='%2314f195'/></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#14f195" stroke-width="7"/><circle cx="50" cy="50" r="26" fill="none" stroke="#9945ff" stroke-width="5" opacity=".7"/><circle cx="50" cy="50" r="8" fill="#14f195"/><line x1="50" y1="50" x2="82" y2="26" stroke="#14f195" stroke-width="6" stroke-linecap="round"/></svg>
+    <div>
+      <h1>Solana Memecoin Radar</h1>
+      <p class="tagline">Signal, not just numbers — triage new Solana tokens in one screen.</p>
+    </div>
+  </div>
+  <div class="modebox">
+    <span id="modeBadge" class="badge badge-sample">Sample data</span>
+    <button id="refreshBtn" class="btn btn-ghost" type="button">↻ Refresh</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h2>New token: worth watching, or a trap?</h2>
+      <p>Every day, hundreds of memecoins launch on Solana. The Radar reads CoinGecko onchain data — liquidity depth, volume quality, pool age, momentum, and holder concentration — and turns it into one explainable score. Every score shows its components, so you see <em>why</em> a token looks healthy or dangerous.</p>
+      <p class="disclaimer">Informational tool only. A high Radar Score is not a buy signal and a low score is not financial advice.</p>
+    </div>
+    <div class="hero-stats" id="heroStats"></div>
+  </section>
+
+  <section class="controls" aria-label="Feed controls">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-feed="new" role="tab">New pools</button>
+      <button class="tab" data-feed="trending" role="tab">Trending</button>
+      <button class="tab" data-feed="megafilter" role="tab">Quality screen</button>
+    </div>
+    <div class="filters">
+      <label>Min liquidity
+        <select id="minLiq">
+          <option value="0">Any</option>
+          <option value="5000">$5k+</option>
+          <option value="25000" selected>$25k+</option>
+          <option value="100000">$100k+</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sortSel">
+          <option value="score" selected>Radar Score</option>
+          <option value="age">Newest</option>
+          <option value="volume">Volume 24h</option>
+          <option value="liquidity">Liquidity</option>
+        </select>
+      </label>
+      <label class="search">Search
+        <input id="searchInp" type="search" placeholder="name, symbol, mint…">
+      </label>
+    </div>
+  </section>
+
+  <p id="feedStatus" class="feed-status" role="status"></p>
+
+  <section id="tokenGrid" class="grid" aria-live="polite"></section>
+
+  <section class="how">
+    <h2>How the Radar Score works</h2>
+    <p>The score runs 0–100. <strong>Higher means healthier</strong> (lower measured risk). It is a weighted blend of five transparent components; if a component has no data for a token, its weight is redistributed and the card says so — no hidden guesses.</p>
+    <div class="how-grid">
+      <article><h3>Liquidity depth · 25%</h3><p>Log-scaled pool reserve in USD. Thin liquidity means one sell can crater the price; $100k+ earns full marks.</p></article>
+      <article><h3>Volume quality · 20%</h3><p>24h volume ÷ liquidity. A ratio of 0.2–3× looks like real trading; near-zero is dead, extreme churn often means wash volume or a pump already exiting.</p></article>
+      <article><h3>Holder concentration · 25%</h3><p>Share held by the top 10 wallets (CoinGecko token info). Under 20% is healthy; over 50% means a few wallets can end the chart.</p></article>
+      <article><h3>Pool age · 15%</h3><p>Minutes-old pools carry launch-window risk. The component matures over the first week as the pool survives real trading.</p></article>
+      <article><h3>Momentum stability · 15%</h3><p>Moderate, sustained movement scores well. Vertical +300% hours and cliff drops both score poorly — that is exit liquidity forming, not health.</p></article>
+    </div>
+    <p class="bands"><span class="band band-good">70–100 Healthy</span> <span class="band band-watch">45–69 Watch</span> <span class="band band-bad">0–44 High risk</span></p>
+  </section>
+</main>
+
+<footer>
+  <p>Data by <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko API</a> · Solana onchain pools via CoinGecko Onchain endpoints · Built for the CoinGecko × Superteam Long Tail Hackathon · @FujitaAura</p>
+  <p class="disclaimer">Not financial advice. Memecoins can go to zero in minutes; the Radar measures visible risk factors, it cannot see everything.</p>
+</footer>
+
+<div id="detailModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button id="detailClose" class="btn btn-ghost modal-close" type="button">✕ Close</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

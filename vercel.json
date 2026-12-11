@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"headers":[{"headers":[{"key":"cache-control","value":"public, s-maxage=45, stale-while-revalidate=120"}],"source":"/api/(.*)"}]}
