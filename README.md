@@ -55,19 +55,19 @@ Live CoinGecko data, captured from the running app:
 
 **Radar feed + Radar Score** — every card shows its five score components with pass/watch/fail labels.
 
-![Radar feed with Radar Scores](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/feed-radar-score.png)
+![Radar feed with Radar Scores](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/feed-radar-score.jpg)
 
 **Token detail** — live OHLCV candlestick chart, holder concentration table, and the component audit.
 
-![Token detail with chart and holders](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/detail-chart-holders.png)
+![Token detail with chart and holders](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/detail-chart-holders.jpg)
 
 **Side-by-side compare** — up to 3 tokens, healthier value highlighted per row.
 
-![Side-by-side compare](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/compare.png)
+![Side-by-side compare](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/compare.jpg)
 
 **Daily share card** — one-click 1200×675 PNG with CoinGecko attribution.
 
-![Daily share card](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/daily-share-card-canvas.png)
+![Daily share card](https://solana-memecoin-radar-two.vercel.app/docs/screenshots/daily-share-card-canvas.jpg)
 
 ## How CoinGecko API is used
 
