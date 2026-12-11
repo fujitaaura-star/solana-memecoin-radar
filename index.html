@@ -19,6 +19,8 @@
   </div>
   <div class="modebox">
     <span id="modeBadge" class="badge badge-sample">Sample data</span>
+    <button id="watchToggleBtn" class="btn btn-ghost" type="button" aria-pressed="false">★ Watchlist<span id="watchCount"></span></button>
+    <button id="shareBtn" class="btn btn-ghost" type="button">🖼 Daily share card</button>
     <button id="refreshBtn" class="btn btn-ghost" type="button">↻ Refresh</button>
   </div>
 </header>
@@ -29,6 +31,7 @@
       <h2>New token: worth watching, or a trap?</h2>
       <p>Every day, hundreds of memecoins launch on Solana. The Radar reads CoinGecko onchain data — liquidity depth, volume quality, pool age, momentum, and holder concentration — and turns it into one explainable score. Every score shows its components, so you see <em>why</em> a token looks healthy or dangerous.</p>
       <p class="disclaimer">Informational tool only. A high Radar Score is not a buy signal and a low score is not financial advice.</p>
+      <p class="diff-pills"><span class="diff-pill">🔍 Transparent component audit</span><span class="diff-pill">★ Watchlist + compare ≤3</span><span class="diff-pill">🖼 Daily share card</span></p>
     </div>
     <div class="hero-stats" id="heroStats"></div>
   </section>
@@ -64,6 +67,8 @@
 
   <p id="feedStatus" class="feed-status" role="status"></p>
 
+  <section id="watchlistPanel" class="watchlist-panel" hidden></section>
+
   <section id="tokenGrid" class="grid" aria-live="polite"></section>
 
   <section class="how">
@@ -72,9 +77,10 @@
     <div class="how-grid">
       <article><h3>Liquidity depth · 25%</h3><p>Log-scaled pool reserve in USD. Thin liquidity means one sell can crater the price; $100k+ earns full marks.</p></article>
       <article><h3>Volume quality · 20%</h3><p>24h volume ÷ liquidity. A ratio of 0.2–3× looks like real trading; near-zero is dead, extreme churn often means wash volume or a pump already exiting.</p></article>
-      <article><h3>Holder concentration · 25%</h3><p>Share held by the top 10 wallets (CoinGecko token info). Under 20% is healthy; over 50% means a few wallets can end the chart.</p></article>
+      <article><h3>Holder concentration · 25%</h3><p>Share held by the top 10 wallets (CoinGecko token info). Under 20% is healthy; over 50% means a few wallets can end the chart. Open Details for the full holder breakdown.</p></article>
       <article><h3>Pool age · 15%</h3><p>Minutes-old pools carry launch-window risk. The component matures over the first week as the pool survives real trading.</p></article>
       <article><h3>Momentum stability · 15%</h3><p>Moderate, sustained movement scores well. Vertical +300% hours and cliff drops both score poorly — that is exit liquidity forming, not health.</p></article>
+      <article><h3>Go deeper</h3><p>Details opens an OHLCV candlestick chart and the holder table. ☆ Watch saves a token to your browser watchlist; + Compare lines up to 3 tokens side by side. The daily share card exports today's healthiest and riskiest tokens as a PNG.</p></article>
     </div>
     <p class="bands"><span class="band band-good">70–100 Healthy</span> <span class="band band-watch">45–69 Watch</span> <span class="band band-bad">0–44 High risk</span></p>
   </section>
@@ -85,10 +91,30 @@
   <p class="disclaimer">Not financial advice. Memecoins can go to zero in minutes; the Radar measures visible risk factors, it cannot see everything.</p>
 </footer>
 
+<div id="compareTray" class="compare-tray" hidden></div>
+
 <div id="detailModal" class="modal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <button id="detailClose" class="btn btn-ghost modal-close" type="button">✕ Close</button>
     <div id="detailBody"></div>
+  </div>
+</div>
+
+<div id="compareModal" class="modal" hidden>
+  <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <button id="compareClose" class="btn btn-ghost modal-close" type="button">✕ Close</button>
+    <div id="compareBody"></div>
+  </div>
+</div>
+
+<div id="shareModal" class="modal" hidden>
+  <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <button id="shareClose" class="btn btn-ghost modal-close" type="button">✕ Close</button>
+    <h2 id="shareTitle">Daily share card</h2>
+    <p class="token-sub">Today's healthiest and highest-risk tokens from the current feed, generated in your browser. In sample mode the card itself is labeled sample data.</p>
+    <canvas id="shareCanvas" class="share-canvas" width="1200" height="675" aria-label="Daily share card preview"></canvas>
+    <p><button id="shareDownloadBtn" class="btn" type="button">⬇ Download PNG</button> <button id="shareCopyBtn" class="btn" type="button">⧉ Copy image</button> <span id="shareCopyNote" class="token-sub" role="status"></span></p>
+    <p class="disclaimer">Data by CoinGecko API. Not financial advice — a high Radar Score is not a buy signal.</p>
   </div>
 </div>
 

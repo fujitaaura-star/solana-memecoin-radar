@@ -62,8 +62,29 @@ async function cgFetch(path, key) {
   return res.json();
 }
 
+// distribution_percentage buckets may arrive as fractions (0–1) or percents
+// (0–100). Normalize to percents: if the buckets sum to ~1 they are fractions.
+// (Same normalization as api/token.js, kept local so each function is standalone.)
+function normalizeDistribution(dist) {
+  const d = dist || {};
+  const raw = {
+    top10: num(d.top_10),
+    b11_20: num(d["11_20"]),
+    b21_40: num(d["21_40"]),
+    rest: num(d.rest),
+  };
+  const vals = Object.values(raw).filter((v) => v != null);
+  if (!vals.length) return null;
+  const sum = vals.reduce((a, v) => a + v, 0);
+  const scale = sum <= 1.5 ? 100 : 1;
+  const out = {};
+  for (const [k, v] of Object.entries(raw)) out[k] = v == null ? null : +(v * scale).toFixed(2);
+  return out;
+}
+
 // Best-effort holder enrichment for the top tokens (token info endpoint).
 // Failures are non-fatal: the score redistributes the holder weight.
+// The detail view can also fetch /api/token on demand for any other token.
 async function enrichHolders(tokens, key) {
   const targets = tokens.filter((t) => t.mint).slice(0, 8);
   await Promise.allSettled(
@@ -71,9 +92,11 @@ async function enrichHolders(tokens, key) {
       const info = await cgFetch(`/onchain/networks/solana/tokens/${t.mint}/info`, key);
       const d = (info && info.data && info.data.attributes) || {};
       const holders = d.holders || {};
-      const dist = holders.distribution_percentage || {};
-      const top10 = num(dist.top_10);
-      if (top10 != null) t.top10Pct = top10 <= 1 ? top10 * 100 : top10;
+      const distribution = normalizeDistribution(holders.distribution_percentage);
+      if (distribution) {
+        t.top10Pct = distribution.top10;
+        t.holders = { count: num(holders.count), distribution };
+      }
       if (d.gt_score != null) t.gtScore = num(d.gt_score);
     })
   );

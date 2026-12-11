@@ -81,9 +81,52 @@ footer{border-top:1px solid var(--line);padding:22px clamp(16px,4vw,44px);color:
 .detail-table td{padding:7px 4px;border-bottom:1px solid var(--line)}
 .detail-table td:first-child{color:var(--muted);width:46%}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;word-break:break-all}
+/* ---- Day 2: watchlist, compare, chart, holders, share card ---- */
+.btn-small{padding:5px 9px;font-size:12px;text-decoration:none;display:inline-block}
+.btn-on{border-color:var(--accent);color:var(--accent);background:rgba(20,241,149,.10)}
+.btn-ghost.active{border-color:var(--accent);color:var(--accent)}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.watchlist-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.watchlist-panel h2{margin:0 0 10px;font-size:17px}
+.watch-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line)}
+.watch-row:last-of-type{border-bottom:none}
+.watch-name{font-weight:700;min-width:150px}
+.score-mini{width:40px;height:40px;font-size:13px;border-width:2px}
+.compare-tray{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:15;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:rgba(18,23,36,.97);border:1px solid var(--accent);border-radius:14px;padding:10px 14px;max-width:min(94vw,860px);box-shadow:0 10px 32px rgba(0,0,0,.5)}
+.compare-tray[hidden]{display:none}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 12px;font-size:12.5px;font-weight:600}
+.chip button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:2px}
+.chip button:hover{color:var(--bad)}
+.modal-wide{max-width:940px}
+.compare-scroll{overflow-x:auto}
+.compare-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.compare-table th,.compare-table td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare-table td:first-child,.compare-table th:first-child{color:var(--muted);width:24%}
+.compare-table th{font-size:14px}
+.cell-best{background:rgba(20,241,149,.12);font-weight:700;border-radius:6px}
+.chart-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.ohlcv-chart{width:100%;height:260px;display:block;background:var(--panel2);border:1px solid var(--line);border-radius:11px}
+.holder-table td:last-child{white-space:nowrap}
+.holder-bar{display:inline-block;width:130px;height:9px;background:var(--panel2);border-radius:99px;overflow:hidden;vertical-align:middle;margin-right:8px}
+.holder-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--accent));border-radius:99px}
+.share-canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#0b0e14}
+#detailBody h3{margin:18px 0 6px;font-size:15px}
+.diff-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.diff-pill{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid rgba(20,241,149,.45);color:var(--accent);background:rgba(20,241,149,.07)}
 @media (max-width:760px){
   .hero{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr}
   .comp{grid-template-columns:96px 1fr 48px}
   .topbar{flex-wrap:wrap}
+  .modebox{flex-wrap:wrap}
+  .btn,.tab{min-height:40px}
+  .btn-small{min-height:36px}
+  .filters label{flex:1 1 140px}
+  select,input[type=search]{width:100%}
+  .watch-name{min-width:0}
+  .modal{padding:8px}
+  .modal-card{padding:16px;max-height:92vh}
+  .ohlcv-chart{height:210px}
+  .holder-bar{width:80px}
+  .compare-tray{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 }
