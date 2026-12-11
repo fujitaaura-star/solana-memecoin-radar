@@ -1,6 +1,7 @@
 # Solana Memecoin Radar — Signal, Not Just Numbers
 
-**Live demo:** https://fujitaaura-star.github.io/solana-memecoin-radar/  
+**Live demo (live CoinGecko data):** https://solana-memecoin-radar-two.vercel.app/  
+**Mirror (sample-data mode):** https://fujitaaura-star.github.io/solana-memecoin-radar/  
 **Repo:** https://github.com/fujitaaura-star/solana-memecoin-radar
 
 **Triage new Solana memecoins in one screen.** The Radar reads CoinGecko onchain data and turns it into an explainable **Radar Score (0–100)** — every score shows its five components, so you see *why* a token looks healthy or dangerous instead of staring at raw numbers.
