@@ -280,8 +280,16 @@ async function loadFeed() {
       throw new Error(data.reason || "no key");
     }
   } catch (e) {
-    const res = await fetch("data/sample.json");
-    const data = await res.json();
+    // Sample snapshot: local file first; if a deployment omits it, fall back
+    // to the same snapshot in the public repo (identical bytes).
+    let data = null;
+    for (const url of ["data/sample.json", "https://raw.githubusercontent.com/fujitaaura-star/solana-memecoin-radar/main/data/sample.json"]) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) { data = await res.json(); break; }
+      } catch (err) { /* try next source */ }
+    }
+    if (!data) { status.textContent = "Could not load live data or the sample snapshot. Check your connection and refresh."; return; }
     state.mode = "sample";
     state.tokens = data.feeds[state.feed] || data.feeds.new;
     state.fetchedAt = data.generatedAt;
